@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dijital Menü</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  body {
+    background-color: #f4f4f6;
+    color: #1e1e1e;
+    padding-bottom: 44px;
+  }
+  .ust-banner {
+    background: linear-gradient(135deg, #c62828, #8e0000);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+  }
+  .ust-banner h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
+  .ust-banner p {
+    font-size: 13px;
+    opacity: 0.92;
+    margin-top: 5px;
+  }
+  .kategoriler {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 14px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e2e2;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .kategoriler::-webkit-scrollbar {
+    display: none;
+  }
+  .kat-btn {
+    border: 1px solid #d4d4d4;
+    background-color: #ffffff;
+    color: #222222;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .kat-btn.aktif {
+    background-color: #c62828;
+    border-color: #c62828;
+    color: #ffffff;
+  }
+  .icerik {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px 14px;
+  }
+  .bolum {
+    margin-top: 18px;
+  }
+  .bolum-baslik {
+    font-size: 19px;
+    font-weight: 800;
+    color: #c62828;
+    border-bottom: 2px solid #c62828;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  .urun-karti {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+  .urun-resim {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .bg-kumru { background-color: #fff3e0; }
+  .bg-tost { background-color: #fbe9e7; }
+  .bg-burger { background-color: #fff8e1; }
+  .bg-doner { background-color: #fce4ec; }
+  .bg-kofte { background-color: #efebe9; }
+  .bg-atistirma { background-color: #fffde7; }
+  .bg-menu { background-color: #ffebee; }
+  .bg-icecek { background-color: #e3f2fd; }
+
+  .urun-detay {
+    flex: 1;
+  }
+  .urun-adi {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #111111;
+  }
+  .urun-aciklama {
+    font-size: 12.5px;
+    color: #666666;
+    margin-top: 3px;
+    line-height: 1.38;
+  }
+  .urun-fiyat {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #c62828;
+    margin-top: 5px;
+  }
+  .gizli {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="ust-banner">
+  <h1>DİJİTAL MENÜ</h1>
+  <p>Türk Usulü Kumru • Tost • Burger • Döner • Köfte • Menüler • İçecekler</p>
+</div>
+
+<div class="kategoriler">
+  <button class="kat-btn aktif" type="button" onclick="filtrele('hepsi', this)">Tümü</button>
+  <button class="kat-btn" type="button" onclick="filtrele('kumru', this)">Kumru Çeşitleri</button>
+  <button class="kat-btn" type="button" onclick="filtrele('tost', this)">Tost &amp; Ekmek Arası</button>
+  <button class="kat-btn" type="button" onclick="filtrele('burger-doner-kofte', this)">Burger, Döner &amp; Köfte</button>
+  <button class="kat-btn" type="button" onclick="filtrele('atistirmalik', this)">Patates &amp; Atıştırmalık</button>
+  <button class="kat-btn" type="button" onclick="filtrele('menuler', this)">Menüler</button>
+  <button class="kat-btn" type="button" onclick="filtrele('icecekler', this)">İçecekler</button>
+</div>
+
+<div class="icerik">
+
+  <!-- TÜRK USULÜ KUMRU ÇEŞİTLERİ -->
+  <div class="bolum" data-kat="kumru">
+    <div class="bolum-baslik">Türk Usulü Kumru Çeşitleri</div>
+
+    <!-- Türk Usulü Kumru SVG (Susamlı kumru ekmeği, sucuk, sosis, salam, kaşar) -->
+    <div class="urun-karti">
+      <div class="urun-resim bg-kumru">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <path d="M8 31C8 19 20 15 32 15C44 15 56 19 56 31H8Z" fill="#E69A4C"/>
+          <circle cx="20" cy="21" r="1.2" fill="#FFF8E1"/>
+          <circle cx="28" cy="19" r="1.2" fill="#FFF8E1"/>
+          <circle cx="36" cy="19" r="1.2" fill="#FFF8E1"/>
+          <circle cx="44" cy="21" r="1.2" fill="#FFF8E1"/>
+          <circle cx="24" cy="25" r="1.2" fill="#FFF8E1"/>
+          <circle cx="32" cy="24" r="1.2" fill="#FFF8E1"/>
+          <circle cx="40" cy="25" r="1.2" fill="#FFF8E1"/>
+          <ellipse cx="21" cy="33" rx="6" ry="3.5" fill="#C62828"/>
+          <ellipse cx="32" cy="33" rx="6" ry="3.5" fill="#E53935"/>
+          <ellipse cx="43" cy="33" rx="6" ry="3.5" fill="#D84315"/>
+          <path d="M12 36C22 39 42 39 52 36" stroke="#FDD835" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M8 38H56C56 46 45 50 32 50C19 50 8 46 8 38Z" fill="#D9822B"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yarım Kumru</div>
+        <div class="urun-fiyat">120 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-kumru">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <path d="M8 31C8 19 20 15 32 15C44 15 56 19 56 31H8Z" fill="#E69A4C"/>
+          <circle cx="22" cy="21" r="1.2" fill="#FFF8E1"/>
+          <circle cx="32" cy="20" r="1.2" fill="#FFF8E1"/>
+          <circle cx="42" cy="21" r="1.2" fill="#FFF8E1"/>
+          <ellipse cx="19" cy="33" rx="5.5" ry="3.5" fill="#B71C1C"/>
+          <ellipse cx="28" cy="33" rx="5.5" ry="3.5" fill="#E53935"/>
+          <ellipse cx="37" cy="33" rx="5.5" ry="3.5" fill="#B71C1C"/>
+          <ellipse cx="46" cy="33" rx="5.5" ry="3.5" fill="#D84315"/>
+          <path d="M12 36C22 39 42 39 52 36" stroke="#FDD835" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M8 38H56C56 46 45 50 32 50C19 50 8 46 8 38Z" fill="#D9822B"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yarım Kumru Karışık</div>
+        <div class="urun-aciklama">Sucuk ilaveli</div>
+        <div class="urun-fiyat">130 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-kumru">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <path d="M7 31C7 18 20 14 32 14C44 14 57 18 57 31H7Z" fill="#D9822B"/>
+          <circle cx="20" cy="20" r="1.2" fill="#FFF8E1"/>
+          <circle cx="32" cy="19" r="1.2" fill="#FFF8E1"/>
+          <circle cx="44" cy="20" r="1.2" fill="#FFF8E1"/>
+          <ellipse cx="18" cy="33" rx="6" ry="4" fill="#E53935"/>
+          <ellipse cx="28" cy="33" rx="6" ry="4" fill="#FF7043"/>
+          <ellipse cx="38" cy="33" rx="6" ry="4" fill="#E53935"/>
+          <ellipse cx="47" cy="33" rx="5.5" ry="4" fill="#FFCA28"/>
+          <path d="M11 37C22 41 42 41 53 37" stroke="#FFEB3B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M7 39H57C57 47 45 51 32 51C19 51 7 47 7 39Z" fill="#C97A2B"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Atom Kumru</div>
+        <div class="urun-fiyat">130 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-kumru">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <path d="M7 31C7 18 20 14 32 14C44 14 57 18 57 31H7Z" fill="#D9822B"/>
+          <circle cx="22" cy="20" r="1.2" fill="#FFF8E1"/>
+          <circle cx="32" cy="19" r="1.2" fill="#FFF8E1"/>
+          <circle cx="42" cy="20" r="1.2" fill="#FFF8E1"/>
+          <ellipse cx="18" cy="33" rx="6" ry="4" fill="#B71C1C"/>
+          <ellipse cx="28" cy="33" rx="6" ry="4" fill="#E53935"/>
+          <ellipse cx="38" cy="33" rx="6" ry="4" fill="#B71C1C"/>
+          <ellipse cx="47" cy="33" rx="5.5" ry="4" fill="#D84315"/>
+          <path d="M11 37C22 41 42 41 53 37" stroke="#FFEB3B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M7 39H57C57 47 45 51 32 51C19 51 7 47 7 39Z" fill="#C97A2B"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Atom Karışık</div>
+        <div class="urun-aciklama">Sucuk ilaveli</div>
+        <div class="urun-fiyat">140 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-kumru">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <path d="M8 31C8 19 20 15 32 15C44 15 56 19 56 31H8Z" fill="#E69A4C"/>
+          <circle cx="24" cy="21" r="1.2" fill="#FFF8E1"/>
+          <circle cx="32" cy="20" r="1.2" fill="#FFF8E1"/>
+          <circle cx="40" cy="21" r="1.2" fill="#FFF8E1"/>
+          <ellipse cx="20" cy="33" rx="6" ry="3.5" fill="#C62828"/>
+          <ellipse cx="32" cy="33" rx="6" ry="3.5" fill="#E53935"/>
+          <ellipse cx="44" cy="33" rx="6" ry="3.5" fill="#FDD835"/>
+          <path d="M12 36H52" stroke="#66BB6A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M8 38H56C56 46 45 50 32 50C19 50 8 46 8 38Z" fill="#D9822B"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yengen</div>
+        <div class="urun-fiyat">170 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-kumru">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <path d="M5 31C5 17 19 13 32 13C45 13 59 17 59 31H5Z" fill="#D9822B"/>
+          <circle cx="18" cy="19" r="1.2" fill="#FFF8E1"/>
+          <circle cx="28" cy="18" r="1.2" fill="#FFF8E1"/>
+          <circle cx="36" cy="18" r="1.2" fill="#FFF8E1"/>
+          <circle cx="46" cy="19" r="1.2" fill="#FFF8E1"/>
+          <ellipse cx="16" cy="33" rx="6" ry="4" fill="#C62828"/>
+          <ellipse cx="26" cy="33" rx="6" ry="4" fill="#E53935"/>
+          <ellipse cx="38" cy="33" rx="6" ry="4" fill="#D84315"/>
+          <ellipse cx="48" cy="33" rx="6" ry="4" fill="#C62828"/>
+          <path d="M10 37C22 41 42 41 54 37" stroke="#FDD835" stroke-width="4" stroke-linecap="round"/>
+          <path d="M5 39H59C59 48 46 52 32 52C18 52 5 48 5 39Z" fill="#B86B22"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Tam Kumru</div>
+        <div class="urun-fiyat">240 TL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOST & EKMEK ARASI -->
+  <div class="bolum" data-kat="tost">
+    <div class="bolum-baslik">Tost &amp; Ekmek Arası</div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-tost">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="10" y="18" width="44" height="28" rx="9" fill="#E09F5A"/>
+          <line x1="15" y1="25" x2="49" y2="25" stroke="#8D4925" stroke-width="3" stroke-linecap="round"/>
+          <rect x="14" y="29" width="36" height="4" rx="2" fill="#C62828"/>
+          <rect x="14" y="34" width="36" height="4" rx="2" fill="#FDD835"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Bazlama Karışık Tost</div>
+        <div class="urun-fiyat">200 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-tost">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="10" y="18" width="44" height="28" rx="9" fill="#D4883E"/>
+          <line x1="15" y1="25" x2="49" y2="25" stroke="#6D3718" stroke-width="3" stroke-linecap="round"/>
+          <rect x="14" y="29" width="36" height="4" rx="2" fill="#6D3718"/>
+          <rect x="14" y="34" width="36" height="4" rx="2" fill="#FDD835"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Bazlama Kavurma Kaşarlı Tost</div>
+        <div class="urun-fiyat">270 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-tost">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="9" y="16" width="46" height="32" rx="10" fill="#C97A2B"/>
+          <line x1="14" y1="23" x2="50" y2="23" stroke="#5D2E12" stroke-width="3" stroke-linecap="round"/>
+          <rect x="13" y="28" width="38" height="4" rx="2" fill="#C62828"/>
+          <rect x="13" y="33" width="38" height="4" rx="2" fill="#FFEB3B"/>
+          <rect x="13" y="38" width="38" height="3" rx="1.5" fill="#6D3718"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Full Karışık Bazlama</div>
+        <div class="urun-fiyat">350 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-tost">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="13" y="18" width="38" height="28" rx="6" fill="#E6A15C"/>
+          <rect x="15" y="29" width="34" height="6" rx="2" fill="#C62828"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yarım Sucuklu</div>
+        <div class="urun-fiyat">100 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-tost">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="13" y="18" width="38" height="28" rx="6" fill="#E6A15C"/>
+          <rect x="15" y="29" width="34" height="6" rx="2" fill="#FDD835"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yarım Kaşarlı</div>
+        <div class="urun-fiyat">100 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-tost">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="13" y="18" width="38" height="28" rx="6" fill="#E6A15C"/>
+          <rect x="15" y="27" width="34" height="4" rx="2" fill="#C62828"/>
+          <rect x="15" y="32" width="34" height="4" rx="2" fill="#FDD835"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yarım Karışık</div>
+        <div class="urun-fiyat">110 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-tost">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="13" y="18" width="38" height="28" rx="6" fill="#E6A15C"/>
+          <circle cx="32" cy="32" r="7.5" fill="#FFFFFF"/>
+          <circle cx="32" cy="32" r="3.5" fill="#FBC02D"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yumurtalı Karışık</div>
+        <div class="urun-fiyat">150 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-tost">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="11" y="16" width="42" height="32" rx="7" fill="#D98B3C"/>
+          <rect x="13" y="26" width="38" height="4" rx="2" fill="#C62828"/>
+          <rect x="13" y="31" width="38" height="4" rx="2" fill="#FDD835"/>
+          <rect x="13" y="36" width="38" height="3" rx="1.5" fill="#C62828"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yarım Double Karışık</div>
+        <div class="urun-fiyat">165 TL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BURGER, DÖNER & KÖFTE -->
+  <div class="bolum" data-kat="burger-doner-kofte">
+    <div class="bolum-baslik">Burger, Döner &amp; Köfte</div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-burger">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <path d="M13 28C13 17 51 17 51 28H13Z" fill="#E69A4C"/>
+          <rect x="11" y="29" width="42" height="4" rx="2" fill="#43A047"/>
+          <rect x="11" y="34" width="42" height="6" rx="3" fill="#5D4037"/>
+          <rect x="13" y="41" width="38" height="6" rx="3" fill="#E69A4C"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Hamburger</div>
+        <div class="urun-fiyat">200 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-burger">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <path d="M13 28C13 17 51 17 51 28H13Z" fill="#E69A4C"/>
+          <rect x="11" y="29" width="42" height="4" rx="2" fill="#66BB6A"/>
+          <rect x="11" y="34" width="42" height="6" rx="3" fill="#F57C00"/>
+          <rect x="13" y="41" width="38" height="6" rx="3" fill="#E69A4C"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Tavuk Burger</div>
+        <div class="urun-fiyat">150 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-doner">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="11" y="24" width="42" height="16" rx="8" fill="#E6A15C"/>
+          <path d="M16 32H48" stroke="#D9822B" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yarım Ekmek Tavuk Döner</div>
+        <div class="urun-fiyat">90 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-doner">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="7" y="22" width="50" height="20" rx="10" fill="#D98B3C"/>
+          <path d="M13 32H51" stroke="#A1662F" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Döner Tam Ekmek</div>
+        <div class="urun-fiyat">180 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-kofte">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="11" y="23" width="42" height="18" rx="9" fill="#E69A4C"/>
+          <circle cx="23" cy="32" r="4.5" fill="#4E342E"/>
+          <circle cx="32" cy="32" r="4.5" fill="#4E342E"/>
+          <circle cx="41" cy="32" r="4.5" fill="#4E342E"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yarım Ekmek Köfte</div>
+        <div class="urun-fiyat">200 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-kofte">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="11" y="23" width="42" height="18" rx="9" fill="#E69A4C"/>
+          <rect x="17" y="29" width="30" height="6" rx="3" fill="#4E342E"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Yarım Ekmek Kebapçe</div>
+        <div class="urun-fiyat">220 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-kofte">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="36" rx="23" ry="11" fill="#CFD8DC"/>
+          <circle cx="23" cy="34" r="5" fill="#4E342E"/>
+          <circle cx="32" cy="32" r="5" fill="#4E342E"/>
+          <circle cx="41" cy="34" r="5" fill="#4E342E"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Porsiyon Köfte</div>
+        <div class="urun-fiyat">260 TL</div>
+      </div>
+    </div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-kofte">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="36" rx="23" ry="11" fill="#CFD8DC"/>
+          <rect x="17" y="30" width="30" height="4" rx="2" fill="#4E342E"/>
+          <rect x="19" y="35" width="26" height="4" rx="2" fill="#4E342E"/>
+        </svg>
+      </div>
+      <div class="urun-detay">
+        <div class="urun-adi">Porsiyon Kebapçe</div>
+        <div class="urun-fiyat">310 TL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PATATES & ATIŞTIRMALIK -->
+  <div class="bolum" data-kat="atistirmalik">
+    <div class="bolum-baslik">Patates &amp; Atıştırmalık</div>
+
+    <div class="urun-karti">
+      <div class="urun-resim bg-atistirma">
+        
